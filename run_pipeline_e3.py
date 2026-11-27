@@ -12,13 +12,6 @@ from pathlib import Path
 from typing import Dict
 import pandas as pd
 
-from bertopic_pipeline import BERTopicPatentPipeline
-from collect_real_patents import (
-    LensPatentCollector,
-    USPTOOpenDataCollector,
-    save_source_dataset,
-)
-from compare_sources import compare_and_harmonize
 from config import (
     HARMONIZED_OUTPUTS_DIR,
     LENS_OUTPUTS_DIR,
@@ -26,10 +19,17 @@ from config import (
     STRATIFIED_SAMPLE_SIZE,
     USPTO_OUTPUTS_DIR,
 )
-from evaluate_metrics import TopicEvaluator
-from lda_baseline import LDABaselineModel
-from preprocess import PatentTextPreprocessor
-from visualize_e3 import (
+from src.bertopic_pipeline import BERTopicPatentPipeline
+from src.collect_real_patents import (
+    LensPatentCollector,
+    USPTOOpenDataCollector,
+    save_source_dataset,
+)
+from src.compare_sources import compare_and_harmonize
+from src.evaluate_metrics import TopicEvaluator
+from src.lda_baseline import LDABaselineModel
+from src.preprocess import PatentTextPreprocessor
+from src.visualize_e3 import (
     plot_cluster_distribution_bar,
     plot_country_choropleth_map,
     plot_temporal_evolution_lines,
